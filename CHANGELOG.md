@@ -1,5 +1,10 @@
 # What's new
 
+## 0.11 (4 December 2026), still a prototype
+
+- **Accuracy at a glance**: the bigger picture opens with which model has been more accurate, in plain words, with each model's average miss and how often it came within 3 °F of the measurement. It updates nightly and sits below the guess, so step 02 stays a real guess.
+- **Charts say which way is better**: each caption opens with "Lower is more accurate", and the dot plot's "All" row shows its two values.
+
 ## 0.10 (4 December 2026), still a prototype
 
 - **A shorter evening picker**: the latest two weeks, newest first, with "Earlier evenings" one tap away. It starts on the latest evening. (At 31 evenings, the old picker was a wall of buttons on phones.)

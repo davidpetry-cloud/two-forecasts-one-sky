@@ -362,12 +362,19 @@
       g += '<line class="grid" x1="' + x(t) + '" y1="' + (top - 8) + '" x2="' + x(t) + '" y2="' + axisY + '"/>' +
         '<text class="tick" x="' + x(t) + '" y="' + (axisY + 22) + '" text-anchor="middle">' + (step < 1 ? t.toFixed(1) : t) + "°</text>";
     }
+    // The "All" row carries its two values: the smaller one to its left, the larger to its right, where they fit.
+    var totalLabels = function (a, p, y) {
+      var lo = Math.min(a, p), hi2 = Math.max(a, p), out = "";
+      if (x(lo) - 14 - 40 > LBL) out += '<text class="val-label" x="' + (x(lo) - 14) + '" y="' + (y + 5) + '" text-anchor="end">' + fmt1(lo) + "°</text>";
+      if (x(hi2) + 14 + 40 < W) out += '<text class="val-label" x="' + (x(hi2) + 14) + '" y="' + (y + 5) + '">' + fmt1(hi2) + "°</text>";
+      return out;
+    };
     var body = rows.map(function (r, i) {
       var y = top + i * ROW + ROW / 2 - 6, a = uScale(r.st.ai), p = uScale(r.st.ph);
       return '<g><title>' + esc(r.label + ": " + tx("AI model ", "modelo de IA ") + fmt1(a) + " " + sym() + tx(", physics model ", ", modelo físico ") + fmt1(p) + " " + sym()) + "</title>" +
         '<text class="row-label' + (r.total ? " row-label--total" : "") + '" x="0" y="' + (y + 5) + '">' + esc(r.label) + "</text>" +
         '<line class="gap-line" x1="' + x(Math.min(a, p)) + '" y1="' + y + '" x2="' + x(Math.max(a, p)) + '" y2="' + y + '"/>' +
-        markAI(x(a), y, 7) + markPH(x(p), y, 6.5) + "</g>";
+        markAI(x(a), y, 7) + markPH(x(p), y, 6.5) + (r.total ? totalLabels(a, p, y) : "") + "</g>";
     }).join("");
     var label = tx("Average miss by how far ahead the forecast was made, in ", "Error promedio según la anticipación del pronóstico, en ") + sym() + ". " + rows.map(function (r) {
       return r.label + ": " + tx("AI model ", "modelo de IA ") + fmt1(uScale(r.st.ai)) + tx(", physics model ", ", modelo físico ") + fmt1(uScale(r.st.ph));
@@ -600,8 +607,22 @@
     }
     var SCN = '<a href="https://www.weather.gov/media/notification/pdf_2026/scn26-68_AIGFS_v1.1.pdf"' + (ES ? ' hreflang="en"' : "") + ">" + tx("NWS Service Change Notice 26-68", "Aviso de cambio de servicio 26-68 del NWS (en inglés)") + "</a>";
     var evs = eveningRows(), aiDays = evs.filter(function (e) { return e.st.ai < e.st.ph; }).length;
-    return KEY_MODELS + '<figure class="figure chart-fig"><div class="chart" id="lead-chart"></div>' +
-      "<figcaption>" + tx("Average miss by how far ahead the forecast was made. Smaller is better; the line between the shapes is the gap.", "Error promedio según la anticipación del pronóstico. Menos es mejor; la línea entre las figuras es la diferencia.") + "</figcaption></figure>" +
+    // Accuracy at a glance (David, 4 December 2026): which model has been more accurate, in plain words, before
+    // the charts. Below the guess on purpose, so step 02 stays a real guess.
+    var NEAR = 5 / 3; // 3 °F, in °C
+    var within = function (k) { return Math.round(ok.filter(function (r) { return Math.abs(r[k] - r.observed.c) <= NEAR; }).length / ok.length * 100); };
+    var nearTxt = unit === "F" ? "3 °F" : "1.7 °C";
+    var lead = all.verdict === "phys" ? tx("So far, the physics model has been more accurate.", "Hasta ahora, el modelo físico ha sido más preciso.")
+      : all.verdict === "ai" ? tx("So far, the AI model has been more accurate.", "Hasta ahora, el modelo de IA ha sido más preciso.")
+        : tx("So far, neither model is clearly more accurate.", "Hasta ahora, ningún modelo es claramente más preciso.");
+    var glance = '<p class="glance-acc"><b>' + lead + "</b> " + (ES
+      ? "Los pronósticos del modelo físico fallaron por " + D(all.ph) + " en promedio; los del modelo de IA, por " + D(all.ai) + " (menos es mejor). " +
+        "El modelo físico quedó a " + nearTxt + " o menos de la medición el " + within("gfs") + "% de las veces; el modelo de IA, el " + within("aigfs") + "%."
+      : "The physics model's forecasts missed by " + D(all.ph) + " on average, the AI model's by " + D(all.ai) + " (lower is better). " +
+        "The physics model came within " + nearTxt + " of the measurement " + within("gfs") + "% of the time; the AI model, " + within("aigfs") + "%.") +
+      (all.edge ? EDGE_NOTE() : "") + "</p>";
+    return glance + KEY_MODELS + '<figure class="figure chart-fig"><div class="chart" id="lead-chart"></div>' +
+      "<figcaption>" + tx("<b>Lower is more accurate.</b> Average miss by how far ahead the forecast was made; the line between the shapes is the gap.", "<b>Menos es más preciso.</b> Error promedio según la anticipación del pronóstico; la línea entre las figuras es la diferencia.") + "</figcaption></figure>" +
       '<table class="hairgrid"><caption>' + tx("Average miss, by how far ahead the forecast was made", "Error promedio, según la anticipación del pronóstico") + "</caption>" +
       '<thead><tr><th scope="col" class="grid-mark">' + tx("How far ahead", "Anticipación") + '</th><th scope="col"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 48 24"><circle cx="12" cy="12" r="8" fill="none" stroke="var(--ai-mark)" stroke-width="3"/></svg></span><span class="ai-text">' + tx("AI model", "Modelo de IA") + "</span></th>" +
       '<th scope="col"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 48 24"><rect x="4" y="4" width="16" height="16" fill="none" stroke="var(--phys-mark)" stroke-width="3"/></svg></span><span class="phys-text">' + tx("Physics model", "Modelo físico") + '</span></th><th scope="col">' + tx("AI model closer", "Más cerca el modelo de IA") + "</th></tr></thead>" +
@@ -614,7 +635,7 @@
       "El error promedio de cada tarde, en los seis lugares y las tres anticipaciones. El modelo de IA tuvo el menor error en " + aiDays + " de " + evs.length +
       " tardes. Cada tarde cambia mucho; por eso un caso, o una tarde, dice poco.") + "</p>" +
       eveningSwitch() + KEY_MODELS + '<figure class="figure chart-fig"><div class="chart chart--ev" id="ev-chart" tabindex="0" role="img"></div>' +
-      "<figcaption>" + tx("Point at the chart, or select it and use the arrow keys, to read each evening.", "Señala la gráfica, o selecciónala y usa las flechas, para leer cada tarde.") + "</figcaption></figure>" + eveningTwin() +
+      "<figcaption>" + tx("<b>Lower is more accurate.</b> Point at the chart, or select it and use the arrow keys, to read each evening.", "<b>Menos es más preciso.</b> Señala la gráfica, o selecciónala y usa las flechas, para leer cada tarde.") + "</figcaption></figure>" + eveningTwin() +
       '<div id="places"></div>' + rainSectionHtml(rs) +
       "<h3>" + tx("What this does and doesn't show", "Lo que esto muestra y lo que no") + '</h3><ul class="findings">' +
       finding(G.both, overall.title, overall.dek, tx("From ", "De ") + all.n + tx(" cases, ", " casos, ") + SPAN) +
