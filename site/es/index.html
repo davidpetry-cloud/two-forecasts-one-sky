@@ -43,7 +43,7 @@
 <noscript><p class="noscript">Esta página necesita JavaScript para mostrar sus casos y gráficas. Los datos también están disponibles como <a href="../data/cases.csv">archivo CSV</a> (en inglés).</p></noscript>
 <header class="top" id="top">
   <div class="top-row">
-    <span class="tag">Versión <span class="app-version">0.9</span> · se actualiza cada noche</span>
+    <span class="tag">Versión <span class="app-version">0.10</span> · se actualiza cada noche</span>
     <div class="top-controls">
       <a class="lang" href="../" hreflang="en" lang="en">English</a>
       <div class="units" role="group" aria-label="Unidades: °F con pulgadas de lluvia, o °C con milímetros">
@@ -215,7 +215,7 @@
       <p>Un caso es un lugar, una tarde y una anticipación: 3, 5 o 7 días. Cada tarde es a las 00:00 UTC, cerca de las 7 p.m. en Nueva York y las 4 p.m. en Seattle. El error de un pronóstico es cuánto se alejó de la medición de la estación. Los pronósticos se muestran en grados enteros, porque son estimaciones; los errores y los promedios llevan un decimal.</p>
 
       <h3 id="m-winner">Cómo decidimos quién ganó</h3>
-      <p>Solo decimos que a un modelo le fue mejor cuando su ventaja promedio es más del doble de su error estándar, una regla práctica común para decir "mayor que los altibajos de un día a otro". Si no, decimos que hay empate técnico. Es una guía aproximada: los casos de la misma tarde comparten el mismo tiempo, así que no son del todo independientes. Los conteos siempre van con su porcentaje, como "31 de 96 (32%)".</p>
+      <p>Solo decimos que a un modelo le fue mejor cuando su ventaja promedio es más del doble de su error estándar, una regla práctica común para decir "mayor que los altibajos de un día a otro". Si no, decimos que hay empate técnico. Es una guía aproximada: los casos de la misma tarde comparten el mismo tiempo, así que no son del todo independientes. Los conteos siempre van con su porcentaje, como "31 de 96 (32%)". Cuando un resultado queda muy cerca de ese límite, la página lo dice, porque una tarde más puede inclinarlo hacia un lado u otro.</p>
 
       <h3 id="m-rain">Lluvia</h3>
       <p>Desde el 19 de noviembre de 2026 el archivo también guarda la lluvia: el total de cada modelo para las 6 horas que terminan a las 00:00 UTC, y lo que midió cada estación en esas mismas 6 horas. Una estación que reporta que no llovió mientras su pluviómetro funciona cuenta como seco; un reporte dañado o faltante cuenta como faltante, nunca como seco. "Lluvia" quiere decir al menos 0.01 pulgadas, la cantidad medible del Servicio Meteorológico Nacional. Las tardes anteriores se completaron donde las fuentes aún las tenían: reportes de estaciones de las últimas dos semanas, pronósticos del modelo físico de su archivo largo, y pronósticos del modelo de IA solo de las corridas que la NOAA aún guardaba (unos 10 días). Por eso hay menos casos con lluvia que con temperatura.</p>
@@ -243,7 +243,7 @@
       </ul>
 
       <h3 id="m-cite">Cómo citar</h3>
-      <p class="cite">Petry, D. (2026). <i>Two Forecasts, One Sky</i> [Dos pronósticos, un cielo] (Versión <span class="app-version">0.9</span>) [Herramienta de aprendizaje en prototipo y datos abiertos]. https://davidpetry-cloud.github.io/two-forecasts-one-sky/es/</p>
+      <p class="cite">Petry, D. (2026). <i>Two Forecasts, One Sky</i> [Dos pronósticos, un cielo] (Versión <span class="app-version">0.10</span>) [Herramienta de aprendizaje en prototipo y datos abiertos]. https://davidpetry-cloud.github.io/two-forecasts-one-sky/es/</p>
       <p class="next"><a href="#top">Volver arriba ↑</a></p>
     </div>
   </section>
@@ -275,7 +275,7 @@
   <div class="body">
     <p>Datos: NOAA / Servicio Meteorológico Nacional (NWS). Pronósticos: AIGFS v1.1 y GFS de <a href="https://nomads.ncep.noaa.gov/" hreflang="en">NOMADS</a>, las corridas de las 00:00 UTC, temperatura a 2 m en el punto de la cuadrícula más cercano. Mediciones: lecturas de las estaciones de la <a href="https://www.weather.gov/documentation/services-web-api" hreflang="en">API del NWS</a>, las más cercanas a las 00:00 UTC. Lluvia: el total de 6 horas de cada modelo, y la lluvia del reporte de las 00:00 UTC de cada estación, del <a href="https://aviationweather.gov/data/api/" hreflang="en">Centro Meteorológico de Aviación de la NOAA</a>. La versión del modelo de IA: <a href="https://www.weather.gov/media/notification/pdf_2026/scn26-68_AIGFS_v1.1.pdf" hreflang="en">Aviso de cambio de servicio 26-68 del NWS</a> (en inglés).</p>
     <p id="data-status"></p>
-    <p class="foot-links"><a href="#h-about">Acerca de y métodos</a> <span aria-hidden="true">·</span> <a href="#m-access">Accesibilidad</a> <span aria-hidden="true">·</span> <a href="#m-privacy">Privacidad</a> <span aria-hidden="true">·</span> <a href="educators.html">Para docentes</a> <span aria-hidden="true">·</span> <a href="https://github.com/davidpetry-cloud/two-forecasts-one-sky/issues/new/choose">Reporta un problema o sugiere una idea</a> <span aria-hidden="true">·</span> Versión <span class="app-version">0.9</span>, <a href="https://github.com/davidpetry-cloud/two-forecasts-one-sky/blob/main/CHANGELOG.md" hreflang="en">novedades</a></p>
+    <p class="foot-links"><a href="#h-about">Acerca de y métodos</a> <span aria-hidden="true">·</span> <a href="#m-access">Accesibilidad</a> <span aria-hidden="true">·</span> <a href="#m-privacy">Privacidad</a> <span aria-hidden="true">·</span> <a href="educators.html">Para docentes</a> <span aria-hidden="true">·</span> <a href="https://github.com/davidpetry-cloud/two-forecasts-one-sky/issues/new/choose">Reporta un problema o sugiere una idea</a> <span aria-hidden="true">·</span> Versión <span class="app-version">0.10</span>, <a href="https://github.com/davidpetry-cloud/two-forecasts-one-sky/blob/main/CHANGELOG.md" hreflang="en">novedades</a></p>
     <p>Sin afiliación con la NOAA ni respaldo de ella. El material del NWS no tiene derechos de autor (17 U.S.C. § 403). Los errores y promedios son nuestro propio análisis.</p>
     <p>Diseño inspirado en el sitio web del <a href="https://www.media.mit.edu/" hreflang="en">MIT Media Lab</a> y su uso del espacio. Gracias. Sin afiliación con el MIT.</p>
   </div>

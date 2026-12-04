@@ -27,7 +27,11 @@
   var D_LAST = new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(new Date(VALIDS[VALIDS.length - 1]).getTime() - 86400000));
   var SPAN = tx("evenings of " + D_FIRST + " to " + D_LAST, "tardes del " + D_FIRST + " al " + D_LAST);
   var SAME = 0.5; // misses within 0.5 °C (about 1 °F) of each other count as "about the same"
-  var state = { city: "Seattle", valid: VALIDS[1] || VALIDS[0], lead: 3, guess: null, shown: false };
+  // Start on the latest evening that has a reading for the first case shown (4 December 2026).
+  var LATEST = VALIDS.slice().reverse().find(function (v) {
+    return DATA.some(function (r) { return r.city === "Seattle" && r.lead_days === 3 && r.valid === v && r.observed; });
+  }) || VALIDS[VALIDS.length - 1];
+  var state = { city: "Seattle", valid: LATEST, lead: 3, guess: null, shown: false };
 
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
@@ -51,6 +55,12 @@
   // Compare the two models over a set of cases. A model is "better" only when its average advantage is more
   // than twice its standard error (a common rule of thumb); otherwise it's too close to call. Cases share
   // evenings, so they aren't fully independent: a rough guide, and the methods section says so.
+  // "Close to the line" (4 December 2026): the average advantage is within 15% of twice its standard error,
+  // so one more evening could tip the verdict either way. The page says so rather than letting it flicker.
+  function nearLine(n, md, se) { return n >= 5 && isFinite(se) && se > 0 && Math.abs(Math.abs(md) - 2 * se) <= 0.15 * 2 * se; }
+  var EDGE_NOTE = function () {
+    return tx(" This is close to the line, so it may change as evenings are added.", " Está muy cerca del límite, así que puede cambiar a medida que se agreguen tardes.");
+  };
   function compareRows(rows) {
     var ok = rows.filter(function (r) { return r.observed && typeof r.aigfs === "number" && typeof r.gfs === "number"; });
     var n = ok.length, sum = function (xs) { return xs.reduce(function (a, v) { return a + v; }, 0); };
@@ -63,7 +73,8 @@
     return {
       n: n, ai: n ? sum(ea) / n : 0, ph: n ? sum(eg) / n : 0,
       win: ea.filter(function (v, i) { return v < eg[i]; }).length,
-      verdict: n < 5 || Math.abs(md) <= 2 * se ? "even" : md > 0 ? "phys" : "ai"
+      verdict: n < 5 || Math.abs(md) <= 2 * se ? "even" : md > 0 ? "phys" : "ai",
+      edge: nearLine(n, md, se)
     };
   }
   var share = function (a, b, noun) { return a + tx(" of ", " de ") + b + (noun ? " " + noun : "") + (b ? " (" + Math.round(a / b * 100) + "%)" : ""); };
@@ -113,7 +124,8 @@
       n: n, wet: wetRows.length, events: events, evenings: new Set(ok.map(function (r) { return r.valid; })).size,
       ai: tally("aigfs_rain"), ph: tally("gfs_rain"), leads: leads, rows: ok,
       few: events < RAIN_EVENTS_MIN,
-      verdict: events < RAIN_EVENTS_MIN || n < 5 || Math.abs(md) <= 2 * se ? "even" : md > 0 ? "ai" : "phys"
+      verdict: events < RAIN_EVENTS_MIN || n < 5 || Math.abs(md) <= 2 * se ? "even" : md > 0 ? "ai" : "phys",
+      edge: events >= RAIN_EVENTS_MIN && nearLine(n, md, se)
     };
   }
   window.TF_compareRain = compareRain; // for checking in the console
@@ -138,6 +150,20 @@
     if (onPick) box.onchange = function (e) { onPick(e.target.value); };
   }
 
+  // Evenings, newest first: the latest two weeks as choices, the rest one step away (4 December 2026: 31
+  // evenings had become a wall of buttons on phones, and one more is added each night).
+  var RECENT = 14;
+  function renderDays() {
+    var box = $("days"), list = VALIDS.slice().reverse();
+    var pill = function (v) {
+      return '<label class="choice"><input type="radio" name="day" value="' + esc(v) + '"' + (v === state.valid ? " checked" : "") + "><span>" + esc(dayName(v)) + "</span></label>";
+    };
+    var recent = list.slice(0, RECENT), older = list.slice(RECENT);
+    box.innerHTML = recent.map(pill).join("") + (older.length ? '<details class="earlier"' + (older.indexOf(state.valid) !== -1 ? " open" : "") + "><summary>" +
+      tx("Earlier evenings (", "Tardes anteriores (") + older.length + ')</summary><div class="choices">' + older.map(pill).join("") + "</div></details>" : "");
+    box.onchange = function (e) { if (e.target.name === "day") { state.valid = e.target.value; newCase(); } };
+  }
+
   function newCase() {
     state.guess = null;
     document.querySelectorAll('input[name="guess"]').forEach(function (i) { i.checked = false; });
@@ -146,10 +172,27 @@
     announce(tx("New case chosen. Make a guess.", "Elegiste un caso nuevo. Elige tu respuesta."));
   }
 
+  // ---------- links to one case (4 December 2026) ----------
+  // ?case=new-york-2026-11-04-5d: place, the US evening's date, days ahead. Lets a teacher send the exact case a
+  // lesson uses. Nothing personal is in it, and the page doesn't change its own address as people choose.
+  var slugOf = function (n) { return n.toLowerCase().replace(/[^a-z0-9]+/g, "-"); };
+  var usDate = function (iso) { return new Date(new Date(iso).getTime() - 86400000).toISOString().slice(0, 10); };
+  var caseId = function (r) { return slugOf(r.city) + "-" + usDate(r.valid) + "-" + r.lead_days + "d"; };
+  var caseUrl = function (r) { return location.origin + location.pathname + "?case=" + caseId(r); };
+  function caseFromUrl() {
+    var id = new URLSearchParams(location.search).get("case");
+    if (!id) return null;
+    return DATA.find(function (r) { return caseId(r) === id; }) || "missing";
+  }
+  var copyCaseHtml = function () {
+    return '<p class="case-link"><button type="button" class="btn quiet" id="copy-case">' + tx("Copy a link to this case", "Copiar un enlace a este caso") +
+      '</button> <span class="hint" id="copy-status" role="status"></span></p>';
+  };
+
   // ---------- the result ----------
   // Drawn at the figure's real width in CSS pixels, so its text is always 16px (ticks 14px), never scaled
   // below the 12.8px floor. Wide: labels beside the lanes. Narrow: labels above them. Plotted in the viewer's unit.
-  function lanesSvg(oc, ac, gc, W) {
+  function lanesSvg(oc, ac, gc, W, grow) {
     var o = inU(oc), a = inU(ac), g = inU(gc);
     W = Math.max(240, Math.round(W || 560));
     var side = W >= 440;
@@ -176,21 +219,22 @@
       "Medido: " + T1(oc) + ". Pronóstico del modelo de IA: " + T1(ac) + ", " + D(ac - oc) + " " + dir(ac - oc) +
       ". Pronóstico del modelo físico: " + T1(gc) + ", " + D(gc - oc) + " " + dir(gc - oc) + ".");
     var diamond = function (cx, cy) { return '<path class="m-obs" d="M' + cx + " " + (cy - 10) + " L" + (cx + 10) + " " + cy + " L" + cx + " " + (cy + 10) + " L" + (cx - 10) + " " + cy + 'Z"/>'; };
-    return '<svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(label) + '">' +
+    return '<svg' + (grow ? ' class="lanes--grow"' : "") + ' viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(label) + '">' +
       lab(tx("AI model", "Modelo de IA"), rows.ai) + lab(tx("Measured", "Medido"), rows.obs) + lab(tx("Physics model", "Modelo físico"), rows.phys) +
       '<line class="measure-line" x1="' + x(o) + '" y1="' + (rows.ai - 14) + '" x2="' + x(o) + '" y2="' + (axisY - 4) + '"/>' +
-      '<line class="gap-ai" x1="' + x(o) + '" y1="' + rows.ai + '" x2="' + x(a) + '" y2="' + rows.ai + '"/>' +
-      '<line class="gap-phys" x1="' + x(o) + '" y1="' + rows.phys + '" x2="' + x(g) + '" y2="' + rows.phys + '"/>' +
+      '<line class="gap-ai" pathLength="1" x1="' + x(o) + '" y1="' + rows.ai + '" x2="' + x(a) + '" y2="' + rows.ai + '"/>' +
+      '<line class="gap-phys" pathLength="1" x1="' + x(o) + '" y1="' + rows.phys + '" x2="' + x(g) + '" y2="' + rows.phys + '"/>' +
       '<circle class="m-ai" cx="' + x(a) + '" cy="' + rows.ai + '" r="8"/>' +
       diamond(x(o), rows.obs) +
       '<rect class="m-phys" x="' + (x(g) - 7.5) + '" y="' + (rows.phys - 7.5) + '" width="15" height="15"/>' +
       '<line class="axis" x1="' + X0 + '" y1="' + axisY + '" x2="' + X1 + '" y2="' + axisY + '"/>' + ticks + "</svg>";
   }
-  var fig = { o: null, a: null, g: null, ro: null };
+  var fig = { o: null, a: null, g: null, ro: null, fresh: false };
   function drawFigure() {
     var box = document.querySelector("#result .lanes");
     if (!box || fig.o === null) return;
-    box.innerHTML = lanesSvg(fig.o, fig.a, fig.g, box.clientWidth);
+    box.innerHTML = lanesSvg(fig.o, fig.a, fig.g, box.clientWidth, fig.fresh);
+    fig.fresh = false; // redraws (a resize) don't replay it
   }
 
   var KEY = '<ul class="key" aria-hidden="true">' +
@@ -242,7 +286,7 @@
         "so there is nothing to check the forecasts against. Instruments do miss readings, and an honest tool says so.",
         "<b>No hay medición para esta tarde.</b> La estación " + city.station + " (" + esc(city.placeEs) + ") no envió la temperatura cerca de esta hora, " +
         "así que no hay con qué comparar los pronósticos. Los instrumentos a veces fallan, y una herramienta honesta lo dice.") + "</p>" +
-        '<p class="hint">' + tx("The AI model said " + T(r.aigfs) + "; the physics model said " + T(r.gfs) + ". ", "El modelo de IA dijo " + T(r.aigfs) + "; el modelo físico dijo " + T(r.gfs) + ". ") + when + "</p>" + caseRainHtml(r) + NEXT_AFTER_RESULT;
+        '<p class="hint">' + tx("The AI model said " + T(r.aigfs) + "; the physics model said " + T(r.gfs) + ". ", "El modelo de IA dijo " + T(r.aigfs) + "; el modelo físico dijo " + T(r.gfs) + ". ") + when + "</p>" + caseRainHtml(r) + copyCaseHtml() + NEXT_AFTER_RESULT;
     }
     var o = r.observed.c, ea = r.aigfs - o, eg = r.gfs - o;
     fig.o = o; fig.a = r.aigfs; fig.g = r.gfs;
@@ -268,7 +312,7 @@
       '<p class="hint">' + tx("Forecasts are estimates, so they are shown in whole degrees; the misses come from the exact numbers. " +
       "Measured at " + esc(at) + " local time at " + esc(city.place) + " (station " + city.station + "). ",
       "Los pronósticos son estimaciones, por eso se muestran en grados enteros; los errores salen de los números exactos. " +
-      "Medido a las " + esc(at) + ", hora local, en " + esc(city.placeEs) + " (estación " + city.station + "). ") + when + "</p>" + caseRainHtml(r) + NEXT_AFTER_RESULT;
+      "Medido a las " + esc(at) + ", hora local, en " + esc(city.placeEs) + " (estación " + city.station + "). ") + when + "</p>" + caseRainHtml(r) + copyCaseHtml() + NEXT_AFTER_RESULT;
   }
 
   // Step 03 always shows, so the numbering never jumps (audit 8); the button says whether its content is open (audit 11).
@@ -282,6 +326,7 @@
     body.classList.toggle("is-open", on);
     if (!on) { body.innerHTML = PLACEHOLDER; return; }
     body.innerHTML = resultHtml(rowFor());
+    fig.fresh = true;
     drawFigure();
     var box = document.querySelector("#result .lanes");
     if (box && window.ResizeObserver) {
@@ -334,7 +379,20 @@
 
   // 2. Evening by evening: each evening's average miss for both models, as two lines. Shows the day-to-day ups
   // and downs behind "too close to call". A vertical crosshair and readout follow the pointer or the arrow keys.
-  function eveningRows() {
+  // Prepared for a long record (4 December 2026): past EV_SWITCH_AT evenings the chart offers "Last 30
+  // evenings" and "All evenings". Adding ?evswitch=10 to the address shows the switch early, for checking.
+  var EV_WINDOW = 30;
+  var EV_SWITCH_AT = Number(new URLSearchParams(location.search).get("evswitch")) || 60;
+  var evWin = "recent";
+  var evSwitchOn = function () { return eveningRowsAll().length > EV_SWITCH_AT; };
+  function eveningRows() { var all = eveningRowsAll(); return evSwitchOn() && evWin === "recent" ? all.slice(-EV_WINDOW) : all; }
+  function eveningSwitch() {
+    if (!evSwitchOn()) return "";
+    var b = function (k, label) { return '<button type="button" class="ev-btn" data-win="' + k + '" aria-pressed="' + (evWin === k) + '">' + label + "</button>"; };
+    return '<div class="ev-switch" role="group" aria-label="' + tx("Evenings shown", "Tardes que se muestran") + '">' +
+      b("recent", tx("Last " + EV_WINDOW + " evenings", "Últimas " + EV_WINDOW + " tardes")) + b("all", tx("All evenings", "Todas las tardes")) + "</div>";
+  }
+  function eveningRowsAll() {
     return VALIDS.map(function (v) {
       var st = compareRows(DATA.filter(function (r) { return r.valid === v; }));
       return { valid: v, st: st };
@@ -473,11 +531,15 @@
       dek: tx("The AI model came closer in " + share(all.win, all.n, "cases") + ". Its average miss was " + D(all.ai) + ", against the physics model's " + D(all.ph) + ". ",
         "El modelo de IA se acercó más en " + share(all.win, all.n, "casos") + ". Su error promedio fue de " + D(all.ai) + ", frente a " + D(all.ph) + " del modelo físico. ") +
         (all.verdict === "even" ? tx("That gap is smaller than the day-to-day ups and downs, so neither model is ahead yet.", "Esa diferencia es menor que los altibajos de un día a otro, así que ningún modelo va adelante todavía.")
-          : tx("That gap is bigger than the day-to-day ups and downs.", "Esa diferencia es mayor que los altibajos de un día a otro."))
+          : tx("That gap is bigger than the day-to-day ups and downs.", "Esa diferencia es mayor que los altibajos de un día a otro.")) +
+        (all.edge ? EDGE_NOTE() : "")
     };
     var leadKind = function (st) { return st.verdict; };
     var LEAD_WORD = ES ? { even: "empate técnico", ai: "le fue mejor al modelo de IA", phys: "le fue mejor al modelo físico" } : { even: "too close to call", ai: "the AI model did better", phys: "the physics model did better" };
-    var leadWords = byLead.map(function (p, i) { return ES ? (i ? "a " : "A ") + p[0] + " días, " + LEAD_WORD[leadKind(p[1])] : p[0] + " days ahead, " + LEAD_WORD[leadKind(p[1])]; });
+    var leadWords = byLead.map(function (p, i) {
+      return (ES ? (i ? "a " : "A ") + p[0] + " días, " + LEAD_WORD[leadKind(p[1])] : p[0] + " days ahead, " + LEAD_WORD[leadKind(p[1])]) +
+        (p[1].edge ? tx(" (close to the line)", " (muy cerca del límite)") : "");
+    });
     var sameEverywhere = byLead.every(function (p) { return leadKind(p[1]) === leadKind(byLead[0][1]); });
     var leadsF = {
       title: sameEverywhere ? tx("The same at every distance", "Igual con cualquier anticipación") : tx("It depends how far ahead", "Depende de la anticipación"),
@@ -531,6 +593,7 @@
         (rs.few ? tx("These come from only " + plural(rs.events, "rainy place-evening", "rainy place-evenings") + ", and one rainy evening counts up to three times, so this is an early sign, not a finding.",
           "Vienen de solo " + plural(rs.events, "combinación de lugar y tarde con lluvia", "combinaciones de lugar y tarde con lluvia") + ", y una tarde lluviosa cuenta hasta tres veces, así que es una señal temprana, no un hallazgo.")
           : rs.verdict === "even" ? tx("That gap is smaller than the day-to-day ups and downs.", "Esa diferencia es menor que los altibajos de un día a otro.") : tx("That gap is bigger than the day-to-day ups and downs.", "Esa diferencia es mayor que los altibajos de un día a otro."));
+      if (rs.edge) rainF.dek += EDGE_NOTE();
       var split = rs.rows.filter(function (r) { return r.rain_obs.mm >= WET && (r.aigfs_rain >= WET) !== (r.gfs_rain >= WET); });
       var pickR = (split.length ? split : rs.rows.filter(function (r) { return r.rain_obs.mm >= WET; })).slice().sort(function (a, b) { return a.valid < b.valid ? 1 : -1; })[0];
       if (pickR) rainF.tryIt = { city: pickR.city, valid: pickR.valid, lead: pickR.lead_days, label: cityName(pickR.city) + ", " + dayName(pickR.valid) };
@@ -550,7 +613,7 @@
       " evenings. Single evenings swing a lot, which is why one case, or one evening, says little.",
       "El error promedio de cada tarde, en los seis lugares y las tres anticipaciones. El modelo de IA tuvo el menor error en " + aiDays + " de " + evs.length +
       " tardes. Cada tarde cambia mucho; por eso un caso, o una tarde, dice poco.") + "</p>" +
-      KEY_MODELS + '<figure class="figure chart-fig"><div class="chart chart--ev" id="ev-chart" tabindex="0" role="img"></div>' +
+      eveningSwitch() + KEY_MODELS + '<figure class="figure chart-fig"><div class="chart chart--ev" id="ev-chart" tabindex="0" role="img"></div>' +
       "<figcaption>" + tx("Point at the chart, or select it and use the arrow keys, to read each evening.", "Señala la gráfica, o selecciónala y usa las flechas, para leer cada tarde.") + "</figcaption></figure>" + eveningTwin() +
       '<div id="places"></div>' + rainSectionHtml(rs) +
       "<h3>" + tx("What this does and doesn't show", "Lo que esto muestra y lo que no") + '</h3><ul class="findings">' +
@@ -616,6 +679,7 @@
     var noRead = EVENINGS * LEADS.length - st.n;
     return '<h4 class="place__h">' + esc(cityName(name)) + ' <span class="place__st">' + esc(placeName(c)) + " · " + c.station + "</span></h4>" +
       '<p class="place__better"><span aria-hidden="true">' + pinShape(st.better) + "</span> " + BETTER[st.better] + ".</p>" +
+      (st.edge ? '<p class="hint">' + EDGE_NOTE().trim() + "</p>" : "") +
       '<dl class="place__dl"><dt>' + tx("AI model", "Modelo de IA") + "</dt><dd>" + missedBy(st.ai, lean(st.aiLean)) + "</dd>" +
       "<dt>" + tx("Physics model", "Modelo físico") + "</dt><dd>" + missedBy(st.ph, lean(st.phLean)) + "</dd>" +
       "<dt>" + tx("Closer", "Más cerca") + "</dt><dd>" + tx("the AI model in ", "el modelo de IA en ") + share(st.win, st.n, tx("cases", "casos")) + "</dd></dl>" +
@@ -842,7 +906,7 @@
   function loadCase(city, valid, lead) {
     state.city = city; state.valid = valid; state.lead = lead;
     radios("cities", "city", CITIES.map(function (c) { return { value: c.name, label: cityName(c.name) }; }), state.city);
-    radios("days", "day", VALIDS.map(function (v) { return { value: v, label: dayName(v) }; }), state.valid);
+    renderDays();
     radios("leads", "lead", LEADS.map(function (L) { return { value: L, label: L + tx(" days", " días") }; }), state.lead);
     newCase();
     $("h-guess").scrollIntoView({ block: "start" });
@@ -982,7 +1046,7 @@
   // ---------- wire up ----------
   var scPick = function (key, cast) { return function (v) { sc[key] = cast ? cast(v) : v; renderScenario(true); }; };
   radios("cities", "city", CITIES.map(function (c) { return { value: c.name, label: cityName(c.name) }; }), state.city, function (v) { state.city = v; newCase(); });
-  radios("days", "day", VALIDS.map(function (v) { return { value: v, label: dayName(v) }; }), state.valid, function (v) { state.valid = v; newCase(); });
+  renderDays();
   radios("leads", "lead", LEADS.map(function (L) { return { value: L, label: L + tx(" days", " días") }; }), state.lead, function (v) { state.lead = Number(v); newCase(); });
   radios("sc-who", "sc-who", SC.who, sc.who, scPick("who"));
   radios("sc-where", "sc-where", [{ value: "all", label: tx("All six places", "Los seis lugares") }].concat(CITIES.map(function (c) { return { value: c.name, label: cityName(c.name) }; })), sc.where, scPick("where"));
@@ -1006,7 +1070,14 @@
     var pin = e.target.closest(".pin, .place-btn");
     if (pin) { choosePlace(pin.dataset.place); return; }
     var b = e.target.closest(".try");
-    if (b) loadCase(b.dataset.city, b.dataset.valid, Number(b.dataset.lead));
+    if (b) { loadCase(b.dataset.city, b.dataset.valid, Number(b.dataset.lead)); return; }
+    var w = e.target.closest(".ev-btn");
+    if (w && w.dataset.win !== evWin) {
+      evWin = w.dataset.win;
+      $("bigger").innerHTML = biggerHtml(); drawCharts(); renderPlaces();
+      var again = document.querySelector('.ev-btn[data-win="' + evWin + '"]'); if (again) again.focus();
+      announce(evWin === "all" ? tx("Showing all evenings.", "Se muestran todas las tardes.") : tx("Showing the last " + EV_WINDOW + " evenings.", "Se muestran las últimas " + EV_WINDOW + " tardes."));
+    }
   });
   // The evening chart's readout: pointer and arrow keys, on the box (it survives redraws).
   $("bigger").addEventListener("pointermove", function (e) {
@@ -1080,7 +1151,24 @@
     el.textContent = tx("Saved through the evening of " + lastName + ". A new evening is added each night.", "Guardado hasta la tarde del " + lastName + ". Cada noche se agrega una tarde nueva.") +
       (daysOld > 2 ? tx(" No evening has been added for " + daysOld + " days, so the nightly archive may need a look.", " No se ha agregado ninguna tarde en " + daysOld + " días, así que quizá haya que revisar el archivo nocturno.") : "");
   })();
+  $("result-body").addEventListener("click", function (e) {
+    if (!e.target.closest("#copy-case")) return;
+    var url = caseUrl(rowFor()), st = $("copy-status");
+    var done = function (ok) { st.textContent = ok ? tx("Link copied.", "Enlace copiado.") : tx("Copy this link: ", "Copia este enlace: ") + url; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(false); });
+    else done(false);
+  });
   themeLabel();
   showResult(false);
   renderUnits();
+  // Opened from a link to one case: load it and wait for a guess (the guess still comes first).
+  (function () {
+    var r = caseFromUrl();
+    if (!r) return;
+    if (r === "missing") {
+      $("hint").textContent = tx("The case in that link isn't in the record. Choose one in step 01.", "El caso de ese enlace no está en el registro. Elige uno en el paso 01.");
+      return;
+    }
+    loadCase(r.city, r.valid, r.lead_days);
+  })();
 })();

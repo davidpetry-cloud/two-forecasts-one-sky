@@ -42,7 +42,7 @@
 <noscript><p class="noscript">This page needs JavaScript to show its cases and charts. The data is also available as a <a href="data/cases.csv">CSV file</a>.</p></noscript>
 <header class="top" id="top">
   <div class="top-row">
-    <span class="tag">Version <span class="app-version">0.9</span> · updated nightly</span>
+    <span class="tag">Version <span class="app-version">0.10</span> · updated nightly</span>
     <div class="top-controls">
       <a class="lang" href="es/" hreflang="es" lang="es">Español</a>
       <div class="units" role="group" aria-label="Units: °F with inches of rain, or °C with millimeters">
@@ -213,7 +213,7 @@
       <p>A case is one place, one evening and one forecast length: 3, 5 or 7 days ahead. Each evening is 00:00 UTC, about 7 p.m. in New York and 4 p.m. in Seattle. A forecast's miss is how far it was from the station's reading. Forecasts are shown in whole degrees, because they are estimates; misses and averages keep one decimal.</p>
 
       <h3 id="m-winner">How we call a winner</h3>
-      <p>We only say a model did better when its average advantage is more than twice its standard error, a common rule of thumb for "bigger than the day-to-day ups and downs". Otherwise we say it's too close to call. It's a rough guide: cases on the same evening share the same weather, so they aren't fully independent. Counts always come with their share, such as "31 of 96 (32%)".</p>
+      <p>We only say a model did better when its average advantage is more than twice its standard error, a common rule of thumb for "bigger than the day-to-day ups and downs". Otherwise we say it's too close to call. It's a rough guide: cases on the same evening share the same weather, so they aren't fully independent. Counts always come with their share, such as "31 of 96 (32%)". When a result sits close to that line, the page says so, because one more evening can tip it either way.</p>
 
       <h3 id="m-rain">Rain</h3>
       <p>Since 19 November 2026 the archive also saves rain: each model's total for the 6 hours ending at 00:00 UTC, and what each station measured in the same 6 hours. A station that reports no rain while its rain gauge works counts as dry; a broken or missing report counts as missing, never as dry. "Rain" means at least 0.01 inch, the National Weather Service's measurable amount. Earlier evenings were filled in where the sources still had them: station reports from the past two weeks, physics model forecasts from its long archive, and AI model forecasts only from runs NOAA still kept (about 10 days). So far fewer cases have rain than temperature.</p>
@@ -241,7 +241,7 @@
       </ul>
 
       <h3 id="m-cite">How to cite</h3>
-      <p class="cite">Petry, D. (2026). <i>Two Forecasts, One Sky</i> (Version <span class="app-version">0.9</span>) [Prototype learning tool and open data]. https://davidpetry-cloud.github.io/two-forecasts-one-sky/</p>
+      <p class="cite">Petry, D. (2026). <i>Two Forecasts, One Sky</i> (Version <span class="app-version">0.10</span>) [Prototype learning tool and open data]. https://davidpetry-cloud.github.io/two-forecasts-one-sky/</p>
       <p class="next"><a href="#top">Back to top ↑</a></p>
     </div>
   </section>
@@ -272,7 +272,7 @@
   <div class="body">
     <p>Data: NOAA / National Weather Service. Forecasts: AIGFS v1.1 and GFS from <a href="https://nomads.ncep.noaa.gov/">NOMADS</a>, the 00:00 UTC runs, 2 m temperature at the nearest grid point. Measurements: station readings from the <a href="https://www.weather.gov/documentation/services-web-api">NWS API</a>, nearest 00:00 UTC. Rain: each model's 6-hour total, and the rain in each station's 00:00 UTC report, from the <a href="https://aviationweather.gov/data/api/">NOAA Aviation Weather Center</a>. The AI model's version: <a href="https://www.weather.gov/media/notification/pdf_2026/scn26-68_AIGFS_v1.1.pdf">NWS Service Change Notice 26-68</a>.</p>
     <p id="data-status"></p>
-    <p class="foot-links"><a href="#h-about">About and methods</a> <span aria-hidden="true">·</span> <a href="#m-access">Accessibility</a> <span aria-hidden="true">·</span> <a href="#m-privacy">Privacy</a> <span aria-hidden="true">·</span> <a href="educators.html">For educators</a> <span aria-hidden="true">·</span> <a href="https://github.com/davidpetry-cloud/two-forecasts-one-sky/issues/new/choose">Report a problem or suggest an idea</a> <span aria-hidden="true">·</span> Version <span class="app-version">0.9</span>, <a href="https://github.com/davidpetry-cloud/two-forecasts-one-sky/blob/main/CHANGELOG.md">what's new</a></p>
+    <p class="foot-links"><a href="#h-about">About and methods</a> <span aria-hidden="true">·</span> <a href="#m-access">Accessibility</a> <span aria-hidden="true">·</span> <a href="#m-privacy">Privacy</a> <span aria-hidden="true">·</span> <a href="educators.html">For educators</a> <span aria-hidden="true">·</span> <a href="https://github.com/davidpetry-cloud/two-forecasts-one-sky/issues/new/choose">Report a problem or suggest an idea</a> <span aria-hidden="true">·</span> Version <span class="app-version">0.10</span>, <a href="https://github.com/davidpetry-cloud/two-forecasts-one-sky/blob/main/CHANGELOG.md">what's new</a></p>
     <p>Not affiliated with or endorsed by NOAA. NWS material is not under copyright (17 U.S.C. § 403). The misses and averages are our own analysis.</p>
     <p>Design inspired by the <a href="https://www.media.mit.edu/">MIT Media Lab</a>'s website and its use of space. Thank you. Not affiliated with MIT.</p>
   </div>

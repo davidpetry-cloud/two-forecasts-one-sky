@@ -495,3 +495,29 @@ h3,h4,.sc-cases li,.finding__dek,.place__dl dd{overflow-wrap:break-word;hyphens:
 .sc-tag{white-space:normal;max-width:100%}
 
 .kpi{min-width:0}.kpi dt,.kpi dd{overflow-wrap:break-word;hyphens:auto}
+
+/* 4 December 2026: the evening picker (latest two weeks, the rest one step away), the chart's 30/all switch
+   (shown only on a long record), the reveal, and the "copy a link" row */
+.choices .earlier{flex-basis:100%;margin-top:var(--s-2)}
+.earlier summary{min-height:44px;display:inline-flex;align-items:center;gap:var(--s-2);cursor:pointer;font-weight:600;list-style:none}
+.earlier summary::-webkit-details-marker{display:none}
+.earlier summary::before{content:"▸";display:inline-block;width:1em}
+.earlier[open] summary::before{content:"▾"}
+.earlier .choices{margin-top:var(--s-2)}
+.ev-switch{display:inline-flex;flex-wrap:wrap;gap:var(--s-2);margin:var(--s-3) 0 0}
+.ev-btn{min-height:44px;padding:var(--s-2) var(--s-4);border-radius:var(--r-pill);border:2px solid var(--btn-edge);background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-base);cursor:pointer}
+.ev-btn[aria-pressed="true"]{background:var(--btn-bg);color:var(--btn-text);font-weight:600}
+.ev-btn:hover{background:var(--card)}
+.ev-btn[aria-pressed="true"]:hover{background:var(--btn-bg-hover)}
+.case-link{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-3);margin:var(--s-5) 0 0;max-width:none}
+.case-link .hint{margin:0;overflow-wrap:anywhere}
+/* the reveal: each miss grows out from the measured line, then the forecast's mark appears; with reduce motion
+   on, the result simply fades in (the global rule switches these animations off) */
+@media (prefers-reduced-motion: no-preference){
+  .lanes--grow .gap-ai,.lanes--grow .gap-phys{stroke-dasharray:1 1;stroke-dashoffset:1;animation:tf-grow .7s .3s cubic-bezier(.2,.7,.2,1) forwards}
+  .lanes--grow .m-ai,.lanes--grow .m-phys{opacity:0;animation:tf-appear .35s .9s ease-out forwards}
+}
+@keyframes tf-grow{to{stroke-dashoffset:0}}
+@keyframes tf-appear{to{opacity:1}}
+@media print{.case-link,.ev-switch{display:none}}
+@media (forced-colors: active){.ev-btn{border:2px solid ButtonText}.ev-btn[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}

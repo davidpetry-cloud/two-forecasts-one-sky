@@ -1,5 +1,14 @@
 # What's new
 
+## 0.10 (4 December 2026), still a prototype
+
+- **A shorter evening picker**: the latest two weeks, newest first, with "Earlier evenings" one tap away. It starts on the latest evening. (At 31 evenings, the old picker was a wall of buttons on phones.)
+- **"Close to the line"**: when a result sits within a hair of the twice-the-standard-error threshold, the page says it may change as evenings are added (today: the 5-day result and rain).
+- **Links to a case**: `?case=new-york-2026-11-04-5d` opens that case, ready for a guess; "Copy a link to this case" under each result. The lesson plan links its suggested case.
+- **The reveal**: each miss grows out from the measured line, then the forecast's mark appears; with reduce motion on, it fades in.
+- **Prepared**: the evening-by-evening chart gets a "Last 30 evenings / All evenings" switch once the record passes 60 evenings.
+- **Publishing retries once** after a minute when GitHub's file service hiccups (24–26 November and 4 December failures).
+
 ## 0.9 (19 November 2026), still a prototype
 
 - **Spanish** (`/es/`): the whole activity and the lesson plan, in neutral US Spanish with "tú". Translated and checked by Claude, an AI model, and labeled that way on the page; not yet reviewed by a fluent person. One script serves both languages, so they can't drift apart.
