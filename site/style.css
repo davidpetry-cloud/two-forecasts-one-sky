@@ -528,3 +528,7 @@ svg .val-label{font-family:var(--mono);font-size:14px;fill:var(--text)}
 .gloss a{color:var(--link);text-underline-offset:3px}
 /* what changed this week (4 December 2026): calm, under the accuracy sentence */
 .changes{color:var(--text);margin:0 0 var(--s-5);max-width:var(--measure)}
+
+/* verdict icons (4 December 2026): the "too close to call" icon is half again as wide as it is tall */
+svg.v-icon.v-even{width:auto!important;aspect-ratio:3/2}
+@media (forced-colors: active){svg .v-check{stroke:CanvasText}}

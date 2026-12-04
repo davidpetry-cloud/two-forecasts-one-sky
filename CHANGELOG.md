@@ -1,5 +1,10 @@
 # What's new
 
+## 0.14 (4 December 2026), still a prototype
+
+- **Clearer verdict icons**: the winning model's own shape with a check mark inside (circle for the AI model, square for the physics model); for "too close to call", both shapes with an equals sign between them. On the map, the place list, the key and the place panel.
+- **Security** (see `docs/security.md`): the nightly job now runs third-party packages without write access and checks the data before anything is committed or published; packages and actions are pinned; every page has a Content Security Policy and sends no referrer.
+
 ## 0.13 (4 December 2026), still a prototype
 
 - **What changed this week**: under the accuracy sentence, a line comparing today's findings with the record seven evenings earlier (overall, each forecast length, each place, rain). It names what moved, or says nothing did, and how many evenings were added. Today: rain moved from "the AI model doing better" to "too close to call".

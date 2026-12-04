@@ -723,10 +723,16 @@
   var lean = function (d) {
     return Math.abs(d) < 0.3 ? tx("no clear lean", "sin tendencia clara") : (d < 0 ? tx("ran " + D(d) + " cold", "quedó " + D(d) + " más frío") : tx("ran " + D(d) + " warm", "quedó " + D(d) + " más cálido"));
   };
+  // Verdict icons (David, 4 December 2026: the plain shapes weren't intuitive). The winning model's own shape
+  // with a check mark inside; for "too close to call", both shapes with an equals sign between them. Same
+  // shapes and colors as the charts (circle = AI model, square = physics model); always next to words.
+  var CHECK = '<path class="v-check" d="M6.3 10.3 8.8 12.8 13.8 7.3" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
   var pinShape = function (b) {
-    return b === "ai" ? '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="var(--paper)" stroke="var(--ai-mark)" stroke-width="3"/></svg>'
-      : b === "phys" ? '<svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" fill="var(--paper)" stroke="var(--phys-mark)" stroke-width="3"/></svg>'
-        : '<svg viewBox="0 0 20 20"><path d="M10 2 18 10 10 18 2 10Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/></svg>';
+    return b === "ai" ? '<svg class="v-icon" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="var(--paper)" stroke="var(--ai-mark)" stroke-width="2.4"/>' + CHECK + "</svg>"
+      : b === "phys" ? '<svg class="v-icon" viewBox="0 0 20 20"><rect x="2.2" y="2.2" width="15.6" height="15.6" rx="1" fill="var(--paper)" stroke="var(--phys-mark)" stroke-width="2.4"/>' + CHECK + "</svg>"
+        : '<svg class="v-icon v-even" viewBox="0 0 30 20"><circle cx="6.5" cy="10" r="5.2" fill="var(--paper)" stroke="var(--ai-mark)" stroke-width="2"/>' +
+          '<path d="M12.6 8.1h4.8M12.6 11.9h4.8" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>' +
+          '<rect x="19.2" y="4.8" width="9.6" height="10.4" rx=".8" fill="var(--paper)" stroke="var(--phys-mark)" stroke-width="2"/></svg>';
   };
   function placePanel(name) {
     if (!name) return '<p class="hint">' + tx("Choose a place on the map or in the list to see how each model did there.", "Elige un lugar en el mapa o en la lista para ver cómo le fue a cada modelo allí.") + "</p>";
