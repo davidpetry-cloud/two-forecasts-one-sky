@@ -1,5 +1,9 @@
 # What's new
 
+## 0.12 (4 December 2026), still a prototype
+
+- **"Why doesn't the AI model use physics?"**: a short explainer in About and methods, linked from step 02 and found by search. It uses physics only indirectly: it learned from past weather, including four years of NOAA's analyses, which blend observations with the physics model. It's sourced to NWS Service Change Notice 26-68.
+
 ## 0.11 (4 December 2026), still a prototype
 
 - **Accuracy at a glance**: the bigger picture opens with which model has been more accurate, in plain words, with each model's average miss and how often it came within 3 °F of the measurement. It updates nightly and sits below the guess, so step 02 stays a real guess.

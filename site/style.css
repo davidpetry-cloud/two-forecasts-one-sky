@@ -525,3 +525,4 @@ h3,h4,.sc-cases li,.finding__dek,.place__dl dd{overflow-wrap:break-word;hyphens:
 /* accuracy at a glance (David, 4 December 2026): the plain answer before the charts */
 .glance-acc{font-size:var(--fs-md);margin:0 0 var(--s-5);padding-left:var(--s-4);border-left:3px solid var(--ink);max-width:var(--measure)}
 svg .val-label{font-family:var(--mono);font-size:14px;fill:var(--text)}
+.gloss a{color:var(--link);text-underline-offset:3px}

@@ -42,7 +42,7 @@
 <noscript><p class="noscript">This page needs JavaScript to show its cases and charts. The data is also available as a <a href="data/cases.csv">CSV file</a>.</p></noscript>
 <header class="top" id="top">
   <div class="top-row">
-    <span class="tag">Version <span class="app-version">0.11</span> · updated nightly</span>
+    <span class="tag">Version <span class="app-version">0.12</span> · updated nightly</span>
     <div class="top-controls">
       <a class="lang" href="es/" hreflang="es" lang="es">Español</a>
       <div class="units" role="group" aria-label="Units: °F with inches of rain, or °C with millimeters">
@@ -126,7 +126,7 @@
     <div class="mark" aria-hidden="true"><span class="step-num">02</span><svg class="ico ico--mark" aria-hidden="true" focusable="false"><use href="#i-guess"/></svg></div>
     <div class="body">
       <h2 id="h-guess">Guess first</h2>
-      <p class="gloss">The <b>AI model</b> (AIGFS) learned from years of past weather. The <b>physics model</b> (GFS) is built from the laws of motion, heat and moisture.</p>
+      <p class="gloss">The <b>AI model</b> (AIGFS) learned from years of past weather. The <b>physics model</b> (GFS) is built from the laws of motion, heat and moisture. <a href="#m-why">Why doesn't the AI model use physics?</a></p>
       <p class="sense">Which forecast came closer to the temperature that was measured?</p>
       <fieldset>
         <legend class="sr">Your guess</legend>
@@ -209,6 +209,11 @@
       <h3 id="m-data">The data</h3>
       <p>Two forecasts from NOAA, the US National Oceanic and Atmospheric Administration: its AI model (AIGFS, version 1.1) and its physics model (GFS). Both forecast the temperature 2 meters above the ground, and we read each at the grid point nearest six weather stations. The measurements come from those stations' own reports. A nightly job saves each evening, because NOAA keeps the AI forecasts for only about 10 days.</p>
 
+      <h3 id="m-why">Why doesn't the AI model use physics?</h3>
+      <p>It does, but only indirectly. The physics model works out the weather step by step from the laws of motion, heat and moisture, which takes a supercomputer. The AI model never does those sums. It learned patterns from years of past weather, and uses them to jump straight to the next step, with a tiny fraction of the computing.</p>
+      <p>Physics still shapes it. The past weather it learned from includes four years of NOAA's own analyses of the atmosphere (the Global Data Assimilation System, or GDAS), and those analyses are built by blending real observations with the physics model.</p>
+      <p>The trade-off: nothing forces the AI model to obey physical laws, so it can drift, or smooth out sharp details. NOAA says version 1.1 reduced this "blurring" at longer lead times. That's one reason to keep checking it against measurements, as this page does. NOAA also runs a hybrid ensemble that mixes both kinds of model, which may be added here later. Source: <a href="https://www.weather.gov/media/notification/pdf_2026/scn26-68_AIGFS_v1.1.pdf">NWS Service Change Notice 26-68</a>, 27 July 2026.</p>
+
       <h3 id="m-compare">How a case is compared</h3>
       <p>A case is one place, one evening and one forecast length: 3, 5 or 7 days ahead. Each evening is 00:00 UTC, about 7 p.m. in New York and 4 p.m. in Seattle. A forecast's miss is how far it was from the station's reading. Forecasts are shown in whole degrees, because they are estimates; misses and averages keep one decimal.</p>
 
@@ -241,7 +246,7 @@
       </ul>
 
       <h3 id="m-cite">How to cite</h3>
-      <p class="cite">Petry, D. (2026). <i>Two Forecasts, One Sky</i> (Version <span class="app-version">0.11</span>) [Prototype learning tool and open data]. https://davidpetry-cloud.github.io/two-forecasts-one-sky/</p>
+      <p class="cite">Petry, D. (2026). <i>Two Forecasts, One Sky</i> (Version <span class="app-version">0.12</span>) [Prototype learning tool and open data]. https://davidpetry-cloud.github.io/two-forecasts-one-sky/</p>
       <p class="next"><a href="#top">Back to top ↑</a></p>
     </div>
   </section>
@@ -272,7 +277,7 @@
   <div class="body">
     <p>Data: NOAA / National Weather Service. Forecasts: AIGFS v1.1 and GFS from <a href="https://nomads.ncep.noaa.gov/">NOMADS</a>, the 00:00 UTC runs, 2 m temperature at the nearest grid point. Measurements: station readings from the <a href="https://www.weather.gov/documentation/services-web-api">NWS API</a>, nearest 00:00 UTC. Rain: each model's 6-hour total, and the rain in each station's 00:00 UTC report, from the <a href="https://aviationweather.gov/data/api/">NOAA Aviation Weather Center</a>. The AI model's version: <a href="https://www.weather.gov/media/notification/pdf_2026/scn26-68_AIGFS_v1.1.pdf">NWS Service Change Notice 26-68</a>.</p>
     <p id="data-status"></p>
-    <p class="foot-links"><a href="#h-about">About and methods</a> <span aria-hidden="true">·</span> <a href="#m-access">Accessibility</a> <span aria-hidden="true">·</span> <a href="#m-privacy">Privacy</a> <span aria-hidden="true">·</span> <a href="educators.html">For educators</a> <span aria-hidden="true">·</span> <a href="https://github.com/davidpetry-cloud/two-forecasts-one-sky/issues/new/choose">Report a problem or suggest an idea</a> <span aria-hidden="true">·</span> Version <span class="app-version">0.11</span>, <a href="https://github.com/davidpetry-cloud/two-forecasts-one-sky/blob/main/CHANGELOG.md">what's new</a></p>
+    <p class="foot-links"><a href="#h-about">About and methods</a> <span aria-hidden="true">·</span> <a href="#m-access">Accessibility</a> <span aria-hidden="true">·</span> <a href="#m-privacy">Privacy</a> <span aria-hidden="true">·</span> <a href="educators.html">For educators</a> <span aria-hidden="true">·</span> <a href="https://github.com/davidpetry-cloud/two-forecasts-one-sky/issues/new/choose">Report a problem or suggest an idea</a> <span aria-hidden="true">·</span> Version <span class="app-version">0.12</span>, <a href="https://github.com/davidpetry-cloud/two-forecasts-one-sky/blob/main/CHANGELOG.md">what's new</a></p>
     <p>Not affiliated with or endorsed by NOAA. NWS material is not under copyright (17 U.S.C. § 403). The misses and averages are our own analysis.</p>
     <p>Design inspired by the <a href="https://www.media.mit.edu/">MIT Media Lab</a>'s website and its use of space. Thank you. Not affiliated with MIT.</p>
   </div>
