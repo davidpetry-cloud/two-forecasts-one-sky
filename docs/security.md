@@ -38,11 +38,12 @@ collected, stored or published. The risks are elsewhere, and this is how each is
 - **Escaping:** text from the data is escaped before it goes into the page; search queries are escaped before
   matches are marked; the `?case=` link is only compared with known cases, never inserted into the page.
 
-## Recommended GitHub settings (David's decision)
+## GitHub settings
 
-Free for public repositories, and currently off: **secret scanning**, **push protection** (blocks a push that
-contains a secret) and **Dependabot alerts**. They change the repository's settings, so they're for David to
-switch on, or to ask Claude to.
+Switched on at David's request on 4 December 2026: **secret scanning**, **push protection** (GitHub refuses a
+push that contains a secret) and **Dependabot alerts** (a notice if a dependency has a known vulnerability).
+Dependabot security updates (automatic pull requests) are left off, to avoid notification noise; the pinned
+versions are updated on purpose instead.
 
 ## Reporting a problem
 
