@@ -612,7 +612,7 @@
     var finding = function (glyph, title, dek, source, id, tryIt) {
       return '<li class="finding"' + (id ? ' id="' + id + '" tabindex="-1"' : "") + '><span class="finding__glyph" aria-hidden="true">' + glyph + "</span>" +
         '<h4 class="finding__title">' + title + '</h4><p class="finding__dek">' + dek + "</p>" +
-        (tryIt ? '<button type="button" class="btn quiet try" data-city="' + tryIt.city + '" data-valid="' + tryIt.valid + '" data-lead="' + tryIt.lead + '">' + tx("Try it: ", "Pruébalo: ") + tryIt.label + "</button>" : "") +
+        (tryIt ? '<button type="button" class="btn quiet try" data-city="' + esc(tryIt.city) + '" data-valid="' + esc(tryIt.valid) + '" data-lead="' + esc(tryIt.lead) + '">' + tx("Try it: ", "Pruébalo: ") + esc(tryIt.label) + "</button>" : "") +
         '<p class="finding__source">' + source + "</p></li>";
     };
     var G = {
@@ -684,7 +684,7 @@
         tx("Checked in the AIGFS v1.1 files on NOMADS, 4 November 2026", "Comprobado en los archivos de AIGFS v1.1 en NOMADS, 4 de noviembre de 2026"), "f-limits") +
       finding(G.version, tx("A new version", "Una versión nueva"), tx("NOAA updated the AI model to version 1.1 and says some forecasts improved. A claim like that needs checking over many months.",
         "La NOAA actualizó el modelo de IA a la versión 1.1 y dice que algunos pronósticos mejoraron. Una afirmación así hay que comprobarla durante muchos meses.") +
-        (META.versions && META.versions.length ? tx(" Every forecast in the nightly archive is version ", " Todos los pronósticos del archivo nocturno son de la versión ") + META.versions.join(", ").replace(/v/g, "") + "." : ""), SCN + tx(", 27 July 2026", ", 27 de julio de 2026")) +
+        (META.versions && META.versions.length ? tx(" Every forecast in the nightly archive is version ", " Todos los pronósticos del archivo nocturno son de la versión ") + esc(META.versions.join(", ")).replace(/v/g, "") + "." : ""), SCN + tx(", 27 July 2026", ", 27 de julio de 2026")) +
       (rs.n ? finding(G.rain, rainF.title, rainF.dek, tx("From " + rs.n + " cases with rain saved for both models and the station", "De " + rs.n + " casos con la lluvia guardada para los dos modelos y la estación"), "f-rain", rainF.tryIt) : "") +
       (lost ? finding(G.missing, lost === 1 ? tx("A missed reading", "Una medición faltante") : tx("Missed readings", "Mediciones faltantes"),
         tx(plural(lost, "case has", "cases have") + " no measurement, because a station missed a reading. So there are " + all.n + " cases, not " + DATA.length + ".",
@@ -741,7 +741,7 @@
       "<dt>" + tx("Physics model", "Modelo físico") + "</dt><dd>" + missedBy(st.ph, lean(st.phLean)) + "</dd>" +
       "<dt>" + tx("Closer", "Más cerca") + "</dt><dd>" + tx("the AI model in ", "el modelo de IA en ") + share(st.win, st.n, tx("cases", "casos")) + "</dd></dl>" +
       (noRead > 0 ? '<p class="hint">' + tx(plural(noRead, "case has", "cases have") + " no reading here.", plural(noRead, "caso no tiene", "casos no tienen") + " medición aquí.") + "</p>" : "") +
-      '<button type="button" class="btn quiet try" data-city="' + esc(name) + '" data-valid="' + tryRow.valid + '" data-lead="' + tryRow.lead_days + '">' + tx("Try a case: ", "Prueba un caso: ") + esc(cityName(name)) + ", " + dayName(tryRow.valid) + "</button>";
+      '<button type="button" class="btn quiet try" data-city="' + esc(name) + '" data-valid="' + esc(tryRow.valid) + '" data-lead="' + esc(tryRow.lead_days) + '">' + tx("Try a case: ", "Prueba un caso: ") + esc(cityName(name)) + ", " + dayName(tryRow.valid) + "</button>";
   }
   function mapFigure() {
     if (!MAP) {

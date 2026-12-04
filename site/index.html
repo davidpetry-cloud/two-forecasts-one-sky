@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Security (4 December 2026): only this site's own files may run or load; inline styles are allowed for the map's positions. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Two Forecasts, One Sky (prototype)</title>
 <meta name="description" content="A prototype learning tool: NOAA's AI weather model and its physics model, checked against what weather stations measured. Guess, see, and make your own forecast decisions. Open data, updated nightly.">
 <link rel="canonical" href="https://davidpetry-cloud.github.io/two-forecasts-one-sky/">

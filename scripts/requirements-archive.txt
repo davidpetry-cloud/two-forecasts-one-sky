@@ -1,0 +1,7 @@
+# Exact versions for the nightly archive (4 December 2026), so a new release of a package can't slip into the
+# job unannounced. Update on purpose: bump a version here, run the archive by hand, check the result.
+herbie-data==2026.11.0
+xarray==2026.12.0
+cfgrib==0.9.15.1
+eccodes==2.50.1
+certifi==2026.11.20

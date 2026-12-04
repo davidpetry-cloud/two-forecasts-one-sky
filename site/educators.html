@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Security (4 December 2026): only this site's own files may run or load; inline styles are allowed for the map's positions. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Teaching With Two Forecasts, One Sky (prototype): a lesson plan</title>
 <meta name="description" content="A free lesson plan for Two Forecasts, One Sky, a prototype learning tool: 30 to 45 minutes, no accounts, nothing saved. Compare NOAA's AI and physics weather models with what stations measured.">
 <link rel="canonical" href="https://davidpetry-cloud.github.io/two-forecasts-one-sky/educators.html">

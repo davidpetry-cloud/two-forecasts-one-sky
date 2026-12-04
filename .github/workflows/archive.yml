@@ -2,6 +2,11 @@
 # Once a day, after the 00:00 UTC readings are in, it saves that evening's forecasts and readings to
 # data/archive/ and commits them. NOAA keeps AIGFS only about 10 days, so this is the only record.
 # Rules: docs/protocol.md, "Being a good user of NOAA's servers".
+#
+# Two jobs (4 December 2026, security): "fetch" runs the third-party weather packages with a read-only token
+# and no saved credentials, so even a tampered package can't change the repository or the site. "save"
+# installs nothing, takes only the data files, checks them with scripts/check_data.py (standard library),
+# and only then commits. Every action is pinned to a full commit, so a moved tag can't change what runs.
 name: Nightly archive
 
 on:
@@ -14,36 +19,76 @@ on:
         required: false
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: nightly-archive
   cancel-in-progress: false
 
 jobs:
-  archive:
+  fetch:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
-      - name: Install
-        run: pip install --quiet herbie-data xarray cfgrib eccodes certifi
+      - name: Install (exact versions)
+        run: pip install --quiet -r scripts/requirements-archive.txt
       - name: Save the evening
         env:
           DATE: ${{ inputs.date }}   # passed as a variable, never pasted into the command
         run: |
           if [ -n "$DATE" ]; then python scripts/archive.py --date "$DATE"; else python scripts/archive.py; fi
-      - name: Rebuild the page's data (only when a new evening arrived)
+      - name: Rebuild the page's data (only when the archive changed)
         run: |
           if [ -n "$(git status --porcelain -- data/archive)" ]; then python scripts/build_data.py; else echo "No new evening."; fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: nightly-data
+          path: |
+            data/archive
+            site/data.js
+            site/data/cases.csv
+            site/data/cases.json
+          retention-days: 3
+          if-no-files-found: error
+
+  save:
+    needs: fetch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: nightly-data
+          path: ${{ runner.temp }}/nightly
+      - name: Take only the data files
+        env:
+          IN: ${{ runner.temp }}/nightly
+        run: |
+          # Only these paths are copied; anything else in the artifact is ignored.
+          rm -rf data/archive
+          cp -R "$IN/data/archive" data/archive
+          cp "$IN/site/data.js" site/data.js
+          cp "$IN/site/data/cases.csv" site/data/cases.csv
+          cp "$IN/site/data/cases.json" site/data/cases.json
+          find data/archive -type f ! -name '*.json' -print -delete
+      - name: Check the data before it's committed
+        run: python3 scripts/check_data.py
       - name: Commit if anything new
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/archive site/data.js site/data
+          git add data/archive site/data.js site/data/cases.csv site/data/cases.json
           if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
           NEW="$(git diff --cached --name-only --diff-filter=A -- data/archive | head -1)"
           if [ -n "$NEW" ]; then MSG="archive: $(basename "$NEW" .json)"; else MSG="archive: filled gaps in recent evenings"; fi

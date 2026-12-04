@@ -2,3 +2,10 @@ cache/
 .DS_Store
 __pycache__/
 .venv/
+
+# never commit secrets (4 December 2026)
+.env
+.env.*
+*.pem
+*.key
+secrets*

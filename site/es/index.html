@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Security (4 December 2026): only this site's own files may run or load; inline styles are allowed for the map's positions. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Dos pronósticos, un cielo (prototipo)</title>
 <meta name="description" content="Una herramienta de aprendizaje en prototipo: el modelo meteorológico de IA de la NOAA y su modelo físico, comparados con lo que midieron las estaciones meteorológicas. Adivina, compara y toma tus propias decisiones. Datos abiertos, actualizados cada noche.">
 <link rel="canonical" href="https://davidpetry-cloud.github.io/two-forecasts-one-sky/es/">

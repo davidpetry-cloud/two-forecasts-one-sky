@@ -29,21 +29,24 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: main
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
+      # Every action is pinned to a full commit (4 December 2026), so a moved tag can't change what runs.
+      - name: Check the data before publishing
+        run: python3 scripts/check_data.py
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: site
       # GitHub's artifact service sometimes can't find the files uploaded a moment earlier ("Fetching
       # artifact metadata failed", 24-26 November and 4 December 2026). Try once more after a minute, so
       # a passing hiccup doesn't fail the run and email David; two failures in a row still do.
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
         continue-on-error: true
       - if: steps.deployment.outcome == 'failure'
         run: sleep 60
       - id: retry
         if: steps.deployment.outcome == 'failure'
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
