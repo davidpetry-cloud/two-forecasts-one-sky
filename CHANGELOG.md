@@ -1,5 +1,9 @@
 # What's new
 
+## 0.13 (4 December 2026), still a prototype
+
+- **What changed this week**: under the accuracy sentence, a line comparing today's findings with the record seven evenings earlier (overall, each forecast length, each place, rain). It names what moved, or says nothing did, and how many evenings were added. Today: rain moved from "the AI model doing better" to "too close to call".
+
 ## 0.12 (4 December 2026), still a prototype
 
 - **"Why doesn't the AI model use physics?"**: a short explainer in About and methods, linked from step 02 and found by search. It uses physics only indirectly: it learned from past weather, including four years of NOAA's analyses, which blend observations with the physics model. It's sourced to NWS Service Change Notice 26-68.

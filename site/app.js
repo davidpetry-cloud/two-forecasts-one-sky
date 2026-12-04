@@ -494,6 +494,42 @@
       '</tbody></table><ul class="ref-list">' + ev.map(function (e) { return "<li><b>" + dayName(e.valid) + ":</b> " + tx("AI model ", "modelo de IA ") + D(e.st.ai) + tx(", physics model ", ", modelo físico ") + D(e.st.ph) + " (" + e.st.n + tx(" cases)", " casos)") + "</li>"; }).join("") + "</ul></details>";
   }
 
+  // ---------- what changed this week (David, 4 December 2026) ----------
+  // Compares today's findings with the record as it stood seven evenings ago: overall, each forecast length,
+  // each place and rain. Names what moved; says plainly when nothing did. Changes are announced, never hidden.
+  var WEEK = 7;
+  function snapshot(rows) {
+    var ok = rows.filter(function (r) { return r.observed && typeof r.aigfs === "number" && typeof r.gfs === "number"; });
+    var snap = { overall: compareRows(ok).verdict, leads: {}, places: {} };
+    LEADS.forEach(function (L) { snap.leads[L] = compareRows(ok.filter(function (r) { return r.lead_days === L; })).verdict; });
+    CITIES.forEach(function (c) { snap.places[c.name] = compareRows(ok.filter(function (r) { return r.city === c.name; })).verdict; });
+    var rs = compareRain(rows);
+    snap.rain = !rs.n ? null : rs.few ? "few" : rs.verdict;
+    return snap;
+  }
+  function changesHtml() {
+    if (VALIDS.length <= WEEK + 1) return "";
+    var cutoff = VALIDS[VALIDS.length - 1 - WEEK];
+    var before = DATA.filter(function (r) { return r.valid <= cutoff; });
+    var a = snapshot(before), b = snapshot(DATA);
+    var W = ES ? { even: "empate técnico", ai: "mejor el modelo de IA", phys: "mejor el modelo físico", few: "aún es pronto para decir" }
+      : { even: "too close to call", ai: "the AI model doing better", phys: "the physics model doing better", few: "too early to call" };
+    var moved = [];
+    var note = function (enWho, esWho, x, y) {
+      if (x === y || x == null || y == null) return;
+      moved.push(ES ? esWho + " pasó de " + W[x] + " a " + W[y] : enWho + " moved from " + W[x] + " to " + W[y]);
+    };
+    note("overall", "en general", a.overall, b.overall);
+    LEADS.forEach(function (L) { note(L + " days ahead", "a " + L + " días", a.leads[L], b.leads[L]); });
+    CITIES.forEach(function (c) { note(cityName(c.name), cityName(c.name), a.places[c.name], b.places[c.name]); });
+    note("rain", "la lluvia", a.rain, b.rain);
+    var added = DATA.length - before.length;
+    var head = tx("Since the evening of " + dayName(cutoff) + ": ", "Desde la tarde del " + dayName(cutoff) + ": ");
+    var body = moved.length ? moved.join("; ") + ". " : tx("no finding changed. ", "ningún hallazgo cambió. ");
+    return '<p class="changes"><b>' + tx("What changed this week.", "Lo que cambió esta semana.") + "</b> " + head + body +
+      tx(WEEK + " evenings were added (" + added + " cases).", "Se agregaron " + WEEK + " tardes (" + added + " casos).") + "</p>";
+  }
+
   // ---------- the bigger picture ----------
   // Rain, as hits, misses and false alarms: the same four outcomes as the scenario, so the words carry over.
   function rainSectionHtml(rs) {
@@ -621,7 +657,7 @@
       : "The physics model's forecasts missed by " + D(all.ph) + " on average, the AI model's by " + D(all.ai) + " (lower is better). " +
         "The physics model came within " + nearTxt + " of the measurement " + within("gfs") + "% of the time; the AI model, " + within("aigfs") + "%.") +
       (all.edge ? EDGE_NOTE() : "") + "</p>";
-    return glance + KEY_MODELS + '<figure class="figure chart-fig"><div class="chart" id="lead-chart"></div>' +
+    return glance + changesHtml() + KEY_MODELS + '<figure class="figure chart-fig"><div class="chart" id="lead-chart"></div>' +
       "<figcaption>" + tx("<b>Lower is more accurate.</b> Average miss by how far ahead the forecast was made; the line between the shapes is the gap.", "<b>Menos es más preciso.</b> Error promedio según la anticipación del pronóstico; la línea entre las figuras es la diferencia.") + "</figcaption></figure>" +
       '<table class="hairgrid"><caption>' + tx("Average miss, by how far ahead the forecast was made", "Error promedio, según la anticipación del pronóstico") + "</caption>" +
       '<thead><tr><th scope="col" class="grid-mark">' + tx("How far ahead", "Anticipación") + '</th><th scope="col"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 48 24"><circle cx="12" cy="12" r="8" fill="none" stroke="var(--ai-mark)" stroke-width="3"/></svg></span><span class="ai-text">' + tx("AI model", "Modelo de IA") + "</span></th>" +
