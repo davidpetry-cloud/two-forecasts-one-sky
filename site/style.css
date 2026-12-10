@@ -532,3 +532,7 @@ svg .val-label{font-family:var(--mono);font-size:14px;fill:var(--text)}
 /* verdict icons (4 December 2026): the "too close to call" icon is half again as wide as it is tall */
 svg.v-icon.v-even{width:auto!important;aspect-ratio:3/2}
 @media (forced-colors: active){svg .v-check{stroke:CanvasText}}
+/* Footer mark: two people, one world. Animated on the home pages; holds still with reduce motion. */
+.kind{display:flex;align-items:center;gap:var(--s-4);margin:0 0 var(--s-4)}
+.kind img{flex:none;border-radius:6px}
+.kind p{margin:0;color:var(--ink)}
