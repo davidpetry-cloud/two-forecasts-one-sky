@@ -536,3 +536,7 @@ svg.v-icon.v-even{width:auto!important;aspect-ratio:3/2}
 .kind{display:flex;align-items:center;gap:var(--s-4);margin:0 0 var(--s-4)}
 .kind img{flex:none;border-radius:6px}
 .kind p{margin:0;color:var(--ink)}
+.kind-art{display:flex;flex-direction:column;align-items:center;gap:var(--s-2);flex:none}
+.kind-art picture{display:block}
+.kind-toggle{min-height:44px;padding:0 var(--s-4);font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:var(--r-pill);cursor:pointer}
+.kind-toggle:hover{background:var(--paper)}
