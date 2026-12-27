@@ -1,0 +1,366 @@
+{
+ "saved": "2026-12-27T13:45:05+00:00",
+ "source": "NOAA / National Weather Service: AIGFS (NOMADS), GFS (AWS open data), station readings (NWS API). Public domain.",
+ "rows": [
+  {
+   "city": "Seattle",
+   "valid": "2026-12-27T00:00:00+00:00",
+   "lead_days": 3,
+   "run": "2026-12-24T00:00:00+00:00",
+   "aigfs": 6.65,
+   "gfs": 4.74,
+   "observed": {
+    "c": 7.8,
+    "at": "2026-12-26T23:53:00+00:00"
+   },
+   "aigfs_rain": 3.31,
+   "gfs_rain": 1.5,
+   "rain_obs": {
+    "mm": 3.0,
+    "trace": false,
+    "report": "METAR KSEA 262353Z 17014G20KT 10SM -RA BKN035 BKN050 OVC060 08/03 A2979 RMK AO2 RAB49 SLP096 P0000 60012 T00780033 10094 20067 51032 $"
+   },
+   "aigfs_version": "v1.1"
+  },
+  {
+   "city": "Phoenix",
+   "valid": "2026-12-27T00:00:00+00:00",
+   "lead_days": 3,
+   "run": "2026-12-24T00:00:00+00:00",
+   "aigfs": 15.45,
+   "gfs": 17.34,
+   "observed": {
+    "c": 19.4,
+    "at": "2026-12-26T23:51:00+00:00"
+   },
+   "aigfs_rain": 0.0,
+   "gfs_rain": 0.0,
+   "rain_obs": {
+    "mm": 0.0,
+    "trace": false,
+    "report": "METAR KPHX 262351Z VRB04KT 10SM CLR 19/M08 A3021 RMK AO2 SLP224 T01941078 10211 20156 56011"
+   },
+   "aigfs_version": "v1.1"
+  },
+  {
+   "city": "Denver",
+   "valid": "2026-12-27T00:00:00+00:00",
+   "lead_days": 3,
+   "run": "2026-12-24T00:00:00+00:00",
+   "aigfs": 1.05,
+   "gfs": 1.68,
+   "observed": {
+    "c": 2.8,
+    "at": "2026-12-26T23:53:00+00:00"
+   },
+   "aigfs_rain": 0.0,
+   "gfs_rain": 0.0,
+   "rain_obs": {
+    "mm": 0.0,
+    "trace": false,
+    "report": "METAR KDEN 262353Z 09005KT 10SM FEW220 03/M17 A3032 RMK AO2 SLP275 T00281167 10067 20028 51010"
+   },
+   "aigfs_version": "v1.1"
+  },
+  {
+   "city": "Chicago",
+   "valid": "2026-12-27T00:00:00+00:00",
+   "lead_days": 3,
+   "run": "2026-12-24T00:00:00+00:00",
+   "aigfs": 2.25,
+   "gfs": 2.17,
+   "observed": {
+    "c": 5,
+    "at": "2026-12-27T00:05:00+00:00"
+   },
+   "aigfs_rain": 0.0,
+   "gfs_rain": 0.0,
+   "rain_obs": {
+    "mm": 0.0,
+    "trace": false,
+    "report": "METAR KORD 262351Z 29004KT 10SM FEW080 OVC100 05/M03 A3015 RMK AO2 SLP216 T00501028 10067 20050 51017 $"
+   },
+   "aigfs_version": "v1.1"
+  },
+  {
+   "city": "New York",
+   "valid": "2026-12-27T00:00:00+00:00",
+   "lead_days": 3,
+   "run": "2026-12-24T00:00:00+00:00",
+   "aigfs": 5.15,
+   "gfs": 6.19,
+   "observed": {
+    "c": 7.8,
+    "at": "2026-12-26T23:51:00+00:00"
+   },
+   "aigfs_rain": 0.0,
+   "gfs_rain": 0.0,
+   "rain_obs": {
+    "mm": 0.0,
+    "trace": false,
+    "report": "METAR KNYC 262351Z AUTO VRB04KT 10SM CLR 08/M07 A3035 RMK AO2 SLP268 T00781072 10083 20067 53011 $"
+   },
+   "aigfs_version": "v1.1"
+  },
+  {
+   "city": "Miami",
+   "valid": "2026-12-27T00:00:00+00:00",
+   "lead_days": 3,
+   "run": "2026-12-24T00:00:00+00:00",
+   "aigfs": 21.05,
+   "gfs": 22.84,
+   "observed": {
+    "c": 22.2,
+    "at": "2026-12-26T23:53:00+00:00"
+   },
+   "aigfs_rain": 0.06,
+   "gfs_rain": 0.06,
+   "rain_obs": {
+    "mm": 0.0,
+    "trace": false,
+    "report": "METAR KMIA 262353Z 05008KT 10SM BKN040 22/15 A3021 RMK AO2 SLP231 T02220150 10244 20217 56002"
+   },
+   "aigfs_version": "v1.1"
+  },
+  {
+   "city": "Seattle",
+   "valid": "2026-12-27T00:00:00+00:00",
+   "lead_days": 5,
+   "run": "2026-12-22T00:00:00+00:00",
+   "aigfs": 5.85,
+   "gfs": 6.06,
+   "observed": {
+    "c": 7.8,
+    "at": "2026-12-26T23:53:00+00:00"
+   },
+   "aigfs_rain": 0.0,
+   "gfs_rain": 0.06,
+   "rain_obs": {
+    "mm": 3.0,
+    "trace": false,
+    "report": "METAR KSEA 262353Z 17014G20KT 10SM -RA BKN035 BKN050 OVC060 08/03 A2979 RMK AO2 RAB49 SLP096 P0000 60012 T00780033 10094 20067 51032 $"
+   },
+   "aigfs_version": "v1.1"
+  },
+  {
+   "city": "Phoenix",
+   "valid": "2026-12-27T00:00:00+00:00",
+   "lead_days": 5,
+   "run": "2026-12-22T00:00:00+00:00",
+   "aigfs": 15.35,
+   "gfs": 17.22,
+   "observed": {
+    "c": 19.4,
+    "at": "2026-12-26T23:51:00+00:00"
+   },
+   "aigfs_rain": 0.0,
+   "gfs_rain": 0.0,
+   "rain_obs": {
+    "mm": 0.0,
+    "trace": false,
+    "report": "METAR KPHX 262351Z VRB04KT 10SM CLR 19/M08 A3021 RMK AO2 SLP224 T01941078 10211 20156 56011"
+   },
+   "aigfs_version": "v1.1"
+  },
+  {
+   "city": "Denver",
+   "valid": "2026-12-27T00:00:00+00:00",
+   "lead_days": 5,
+   "run": "2026-12-22T00:00:00+00:00",
+   "aigfs": 0.25,
+   "gfs": 1.58,
+   "observed": {
+    "c": 2.8,
+    "at": "2026-12-26T23:53:00+00:00"
+   },
+   "aigfs_rain": 0.0,
+   "gfs_rain": 0.0,
+   "rain_obs": {
+    "mm": 0.0,
+    "trace": false,
+    "report": "METAR KDEN 262353Z 09005KT 10SM FEW220 03/M17 A3032 RMK AO2 SLP275 T00281167 10067 20028 51010"
+   },
+   "aigfs_version": "v1.1"
+  },
+  {
+   "city": "Chicago",
+   "valid": "2026-12-27T00:00:00+00:00",
+   "lead_days": 5,
+   "run": "2026-12-22T00:00:00+00:00",
+   "aigfs": 3.05,
+   "gfs": 2.35,
+   "observed": {
+    "c": 5,
+    "at": "2026-12-27T00:05:00+00:00"
+   },
+   "aigfs_rain": 0.06,
+   "gfs_rain": 0.0,
+   "rain_obs": {
+    "mm": 0.0,
+    "trace": false,
+    "report": "METAR KORD 262351Z 29004KT 10SM FEW080 OVC100 05/M03 A3015 RMK AO2 SLP216 T00501028 10067 20050 51017 $"
+   },
+   "aigfs_version": "v1.1"
+  },
+  {
+   "city": "New York",
+   "valid": "2026-12-27T00:00:00+00:00",
+   "lead_days": 5,
+   "run": "2026-12-22T00:00:00+00:00",
+   "aigfs": 5.35,
+   "gfs": 7.59,
+   "observed": {
+    "c": 7.8,
+    "at": "2026-12-26T23:51:00+00:00"
+   },
+   "aigfs_rain": 0.0,
+   "gfs_rain": 0.0,
+   "rain_obs": {
+    "mm": 0.0,
+    "trace": false,
+    "report": "METAR KNYC 262351Z AUTO VRB04KT 10SM CLR 08/M07 A3035 RMK AO2 SLP268 T00781072 10083 20067 53011 $"
+   },
+   "aigfs_version": "v1.1"
+  },
+  {
+   "city": "Miami",
+   "valid": "2026-12-27T00:00:00+00:00",
+   "lead_days": 5,
+   "run": "2026-12-22T00:00:00+00:00",
+   "aigfs": 21.15,
+   "gfs": 22.88,
+   "observed": {
+    "c": 22.2,
+    "at": "2026-12-26T23:53:00+00:00"
+   },
+   "aigfs_rain": 0.06,
+   "gfs_rain": 0.06,
+   "rain_obs": {
+    "mm": 0.0,
+    "trace": false,
+    "report": "METAR KMIA 262353Z 05008KT 10SM BKN040 22/15 A3021 RMK AO2 SLP231 T02220150 10244 20217 56002"
+   },
+   "aigfs_version": "v1.1"
+  },
+  {
+   "city": "Seattle",
+   "valid": "2026-12-27T00:00:00+00:00",
+   "lead_days": 7,
+   "run": "2026-12-20T00:00:00+00:00",
+   "aigfs": 7.05,
+   "gfs": 7.46,
+   "observed": {
+    "c": 7.8,
+    "at": "2026-12-26T23:53:00+00:00"
+   },
+   "aigfs_rain": 0.0,
+   "gfs_rain": 0.12,
+   "rain_obs": {
+    "mm": 3.0,
+    "trace": false,
+    "report": "METAR KSEA 262353Z 17014G20KT 10SM -RA BKN035 BKN050 OVC060 08/03 A2979 RMK AO2 RAB49 SLP096 P0000 60012 T00780033 10094 20067 51032 $"
+   },
+   "aigfs_version": "v1.1"
+  },
+  {
+   "city": "Phoenix",
+   "valid": "2026-12-27T00:00:00+00:00",
+   "lead_days": 7,
+   "run": "2026-12-20T00:00:00+00:00",
+   "aigfs": 14.55,
+   "gfs": 17.18,
+   "observed": {
+    "c": 19.4,
+    "at": "2026-12-26T23:51:00+00:00"
+   },
+   "aigfs_rain": 0.0,
+   "gfs_rain": 0.0,
+   "rain_obs": {
+    "mm": 0.0,
+    "trace": false,
+    "report": "METAR KPHX 262351Z VRB04KT 10SM CLR 19/M08 A3021 RMK AO2 SLP224 T01941078 10211 20156 56011"
+   },
+   "aigfs_version": "v1.1"
+  },
+  {
+   "city": "Denver",
+   "valid": "2026-12-27T00:00:00+00:00",
+   "lead_days": 7,
+   "run": "2026-12-20T00:00:00+00:00",
+   "aigfs": -1.25,
+   "gfs": 1.33,
+   "observed": {
+    "c": 2.8,
+    "at": "2026-12-26T23:53:00+00:00"
+   },
+   "aigfs_rain": 0.0,
+   "gfs_rain": 0.0,
+   "rain_obs": {
+    "mm": 0.0,
+    "trace": false,
+    "report": "METAR KDEN 262353Z 09005KT 10SM FEW220 03/M17 A3032 RMK AO2 SLP275 T00281167 10067 20028 51010"
+   },
+   "aigfs_version": "v1.1"
+  },
+  {
+   "city": "Chicago",
+   "valid": "2026-12-27T00:00:00+00:00",
+   "lead_days": 7,
+   "run": "2026-12-20T00:00:00+00:00",
+   "aigfs": 1.05,
+   "gfs": 1.2,
+   "observed": {
+    "c": 5,
+    "at": "2026-12-27T00:05:00+00:00"
+   },
+   "aigfs_rain": 0.0,
+   "gfs_rain": 1.38,
+   "rain_obs": {
+    "mm": 0.0,
+    "trace": false,
+    "report": "METAR KORD 262351Z 29004KT 10SM FEW080 OVC100 05/M03 A3015 RMK AO2 SLP216 T00501028 10067 20050 51017 $"
+   },
+   "aigfs_version": "v1.1"
+  },
+  {
+   "city": "New York",
+   "valid": "2026-12-27T00:00:00+00:00",
+   "lead_days": 7,
+   "run": "2026-12-20T00:00:00+00:00",
+   "aigfs": 5.35,
+   "gfs": 8.51,
+   "observed": {
+    "c": 7.8,
+    "at": "2026-12-26T23:51:00+00:00"
+   },
+   "aigfs_rain": 0.0,
+   "gfs_rain": 0.0,
+   "rain_obs": {
+    "mm": 0.0,
+    "trace": false,
+    "report": "METAR KNYC 262351Z AUTO VRB04KT 10SM CLR 08/M07 A3035 RMK AO2 SLP268 T00781072 10083 20067 53011 $"
+   },
+   "aigfs_version": "v1.1"
+  },
+  {
+   "city": "Miami",
+   "valid": "2026-12-27T00:00:00+00:00",
+   "lead_days": 7,
+   "run": "2026-12-20T00:00:00+00:00",
+   "aigfs": 22.55,
+   "gfs": 22.95,
+   "observed": {
+    "c": 22.2,
+    "at": "2026-12-26T23:53:00+00:00"
+   },
+   "aigfs_rain": 0.25,
+   "gfs_rain": 0.0,
+   "rain_obs": {
+    "mm": 0.0,
+    "trace": false,
+    "report": "METAR KMIA 262353Z 05008KT 10SM BKN040 22/15 A3021 RMK AO2 SLP231 T02220150 10244 20217 56002"
+   },
+   "aigfs_version": "v1.1"
+  }
+ ]
+}
